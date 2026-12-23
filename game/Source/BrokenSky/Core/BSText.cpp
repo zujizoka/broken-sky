@@ -58,6 +58,16 @@ FString FBSText::KeyOf(const FString& Source)
 	return FMD5::HashBytes(reinterpret_cast<const uint8*>(Utf8.Get()), Utf8.Length());
 }
 
+FString FBSText::ToUpper(const FString& Words)
+{
+	return Words.IsEmpty() ? Words : FText::FromString(Words).ToUpper().ToString();
+}
+
+FString FBSText::Capitalize(const FString& Words)
+{
+	return Words.IsEmpty() ? Words : ToUpper(Words.Left(1)) + Words.Mid(1);
+}
+
 FString FBSText::Tr(const FString& Source)
 {
 	if (Source.IsEmpty())
@@ -206,9 +216,9 @@ FString FBSText::Fmt(const TCHAR* Pattern, std::initializer_list<FBSArg> Args)
 
 const TArray<FString>& FBSText::Languages()
 {
-	// English, the second language, then the four of lang-002: the same list as CULTURES in
+	// English, the second language, then the four of lang-002, and Vietnamese: the same list as CULTURES in
 	// Tools/Loc/loc.py and CulturesToStage in Config/DefaultGame.ini.
-	static const TArray<FString> List = { TEXT("en"), TEXT("ru"), TEXT("es-ES"), TEXT("pt-BR"), TEXT("zh-Hans"), TEXT("ja") };
+	static const TArray<FString> List = { TEXT("en"), TEXT("ru"), TEXT("es-ES"), TEXT("pt-BR"), TEXT("zh-Hans"), TEXT("ja"), TEXT("vi") };
 	return List;
 }
 
@@ -236,14 +246,18 @@ FString FBSText::LanguageName(const FString& Culture)
 	{
 		return FString(TEXT("日本語"));
 	}
+	if (Culture == TEXT("vi"))
+	{
+		return FString(TEXT("Tiếng Việt"));
+	}
 	return TEXT("English");
 }
 
 FString FBSText::LanguageOfSystem()
 {
 	// The machine's own language, when the game ships it: Spanish and Portuguese of any country, Chinese written in
-	// simplified characters (zh-Hans, or a country that writes them: China, Singapore), Japanese, the second language
-	// and English; any other (Traditional Chinese among them) is English.
+	// simplified characters (zh-Hans, or a country that writes them: China, Singapore), Japanese, Vietnamese, the second
+	// language and English; any other (Traditional Chinese among them) is English.
 	FString Name = FInternationalization::Get().GetDefaultLanguage()->GetName();
 	if (Name.IsEmpty())
 	{
@@ -283,7 +297,7 @@ FString FBSText::LanguageOfSystem()
 		const bool bTraditional = Has(TEXT("Hant")) || Has(TEXT("TW")) || Has(TEXT("HK")) || Has(TEXT("MO"));
 		return bTraditional ? TEXT("en") : TEXT("zh-Hans");
 	}
-	if (Language == TEXT("ja") || Language == TEXT("ru"))
+	if (Language == TEXT("ja") || Language == TEXT("ru") || Language == TEXT("vi"))
 	{
 		return Language;
 	}

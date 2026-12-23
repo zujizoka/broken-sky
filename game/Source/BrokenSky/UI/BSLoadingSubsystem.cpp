@@ -14,6 +14,7 @@
 #include "BSUISubsystem.h"
 #include "BrokenSky.h"
 #include "BSText.h"
+#include "BSTextSubsystem.h"
 #include "Components/HierarchicalInstancedStaticMeshComponent.h"
 #include "Engine/Engine.h"
 #include "Engine/GameInstance.h"
@@ -162,8 +163,9 @@ bool UBSLoadingSubsystem::IsHeld() const
 void UBSLoadingSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 {
 	Super::Initialize(Collection);
-	// The first screen asks whose hero is saved (PickLook): the save's subsystem is there before it.
+	// The first screen asks whose hero is saved (PickLook) and gathers translated lines: both subsystems go before it.
 	Collection.InitializeDependency<UBSSaveSubsystem>();
+	Collection.InitializeDependency<UBSTextSubsystem>();
 	const UBSLoadingSettings* Config = UBSLoadingSettings::Get();
 	const TCHAR* CommandLine = FCommandLine::Get();
 	// A person's game has the screen. An unattended run (every test: run_game.ps1 passes -unattended) and the editor's

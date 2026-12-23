@@ -1,0 +1,43 @@
+# Vietnamese language check (vi): verifies switching to Vietnamese, text lookups, display/body fonts with full
+# Vietnamese diacritics, quest log, character/bag windows, Esc menu ("Ngôn ngữ: Tiếng Việt"), place banner & toast cuts.
+#! -Extra -BSTextLog
+0.5  BSUIScale 1.0
+0.6  BSAIClear
+0.8  BSLanguageExpect en
+0.9  BSLanguage vi
+1.0  BSLanguageExpect vi
+1.1  BSTextLookup Knight 1
+1.2  BSTextLookup Return_to_the_game 1
+1.3  BSTextLookup Dawnglade 1
+1.4  BSTextLookup Settings 1
+1.5  BSCombatClass cl_knight
+1.6  BSBody human m cl_knight
+1.7  BSCombatLevel 6
+1.8  BSBagMoney 140
+1.9  BSDev gear cl_knight
+2.0  BSBagGive it_millwheel_loaf 4
+2.1  BSBagGive it_minor_mending_draught 3
+2.2  BSBagGive it_boar_tusk 5
+2.4  BSQuestStart q_the_reeves_welcome
+2.6  BSQuestStart q_furrows_and_tusks
+3.8  BSUICuts start
+4.2  BSUIWindow log 1
+5.0  shot lang_vi_1_log
+5.2  BSUIWindow log 0
+5.4  BSUIWindow character 1
+5.6  BSUIWindow bag 1
+6.4  shot lang_vi_2_character_bag
+6.6  BSUIWindow character 0
+6.7  BSUIWindow bag 0
+6.9  BSUIWindow menu 1
+7.7  shot lang_vi_3_menu
+7.9  BSUIWindow menu 0
+8.1  BSUIPlaceTitle Dawnglade:Dawnglade Square
+8.3  BSUIToast Lamplighters' Camp:The Skysteps
+9.0  BSUITitleCheck
+9.2  shot lang_vi_4_banner_toast
+9.6  BSUICuts expect 0 0
+9.8  BSUICuts stop
+10.0 BSLanguage en
+10.2 BSLanguageExpect en
+10.6 quit

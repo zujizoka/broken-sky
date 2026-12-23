@@ -1,0 +1,11 @@
+{
+ "No player named {Name} is in the zone.": "Không có người chơi nào tên {Name} trong khu vực.",
+ "You cannot whisper to yourself.": "Bạn không thể tự thì thầm với chính mình.",
+ "You are not in a group.": "Bạn không ở trong tổ đội nào.",
+ "You are not in a guild.": "Bạn không thuộc bang hội nào.",
+ "That message is too long.": "Tin nhắn đó quá dài.",
+ "You are speaking too quickly. Wait a moment.": "Bạn đang nhắn quá nhanh. Hãy chờ một lát.",
+ "You cannot speak in that channel.": "Bạn không thể nói chuyện trong kênh đó.",
+ "Your message was not sent.": "Tin nhắn của bạn chưa được gửi đi.",
+ "The server closes in {Time}. Your hero will be saved.": "Máy chủ sẽ đóng sau {Time}. Anh hùng của bạn sẽ được lưu lại."
+}

@@ -1,0 +1,11 @@
+{
+ "A rune stone is on your map: {Blessing}.": "Đá phù văn đã hiện trên bản đồ của bạn: {Blessing}.",
+ "{Blessing}: {What}, for {Minutes} minutes.": "{Blessing}: {What}, trong {Minutes} phút.",
+ "{Minutes} min {Seconds} s": "{Minutes} phút {Seconds} giây",
+ "{Seconds} s": "{Seconds} giây",
+ "{Minutes}m": "{Minutes}p",
+ "{Seconds}s": "{Seconds}s",
+ "You cannot do that while dead.": "Bạn không thể làm điều đó khi đã ngã xuống.",
+ "You are too far away.": "Bạn đang ở quá xa.",
+ "The stone rests. Touch it again in {Time}.": "Phiến đá đang nghỉ ngơi. Hãy chạm lại sau {Time}."
+}

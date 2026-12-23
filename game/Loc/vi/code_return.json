@@ -1,0 +1,12 @@
+{
+ "Returning to the village": "Đang quay về làng",
+ "Return to the village": "Quay về làng",
+ "Not during a fight": "Không dùng khi đang chiến đấu",
+ "Not while dead": "Không dùng khi đã ngã xuống",
+ "Ready in {Minutes} min {Seconds} s": "Sẵn sàng sau {Minutes} phút {Seconds} giây",
+ "Ready in {Seconds} s": "Sẵn sàng sau {Seconds} giây",
+ "The return to the village was broken.": "Quá trình quay về làng đã bị gián đoạn.",
+ "There is no free place in the village now.": "Hiện không còn chỗ trống trong làng.",
+ "You cannot return to the village during a fight.": "Bạn không thể quay về làng khi đang chiến đấu.",
+ "You cannot return to the village yet.": "Bạn chưa thể quay về làng lúc này."
+}

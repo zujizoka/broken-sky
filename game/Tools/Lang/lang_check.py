@@ -199,13 +199,15 @@ def measure(text, culture, type_style):
     total = 0.0
     for ch in text:
         cp = ord(ch)
+        scale = 1.0
         if cjk and is_cjk(cp):
             drawn = face(cjk[1] if bold else cjk[0])
-        elif display and 0x0400 <= cp <= 0x052F:
+        elif display and (culture == "vi" or 0x0400 <= cp <= 0x052F or 0x1E00 <= cp <= 0x1EFF or cp in (0x0128, 0x0129, 0x0168, 0x0169, 0x01A0, 0x01A1, 0x01AF, 0x01B0)):
             drawn = face(SECOND[0])
+            scale = 1.12 if culture == "vi" else 1.0
         else:
             drawn = main
-        total += (drawn.em(ch) + tracking) * size
+        total += (drawn.em(ch) * scale + tracking) * size
     return total
 
 
@@ -240,7 +242,7 @@ def plural_form(culture, count, forms):
     if culture == "ru":
         last, last2 = count % 10, count % 100
         want = "one" if last == 1 and last2 != 11 else ("few" if 2 <= last <= 4 and not 12 <= last2 <= 14 else "many")
-    elif culture in ("zh-Hans", "ja"):
+    elif culture in ("zh-Hans", "ja", "vi"):
         want = "other"
     elif culture == "pt-BR":
         want = "one" if count in (0, 1) else "other"
@@ -507,8 +509,11 @@ def main():
     cultures = args or loc.CULTURES
     texts = loc.gather()
     latin = cmap_of(LATIN[:1]) & cmap_of(LATIN[1:2])   # the text face, regular and bold (the display face is checked below)
-    # The display face, and its companion only in the range it is given (BSUIStyle.cpp: the second alphabet, U+0400-U+052F).
-    display = cmap_of(LATIN[2:]) | {cp for cp in cmap_of(SECOND) if 0x0400 <= cp <= 0x052F}
+    # The display face, and its companion in the ranges it is given (BSUIStyle.cpp: Cyrillic U+0400-U+052F, plus
+    # the full Latin and Vietnamese ranges for Vietnamese).
+    second_cmap = cmap_of(SECOND)
+    display = cmap_of(LATIN[2:]) | {cp for cp in second_cmap if 0x0400 <= cp <= 0x052F}
+    display_vi = second_cmap
     faces = {c: cmap_of(files[:1]) & cmap_of(files[1:]) for c, files in CJK_FACE.items()}   # regular and bold
     bad = 0
     for culture in cultures:
@@ -521,8 +526,9 @@ def main():
         # Only the texts the game has now, and only letters and punctuation (what titles and buttons are made of; a symbol
         # such as an arrow is drawn by the text face, which the glyph check above reads; a space or control draws nothing).
         have = loc.translations(culture)
+        display_for_culture = display_vi if culture == "vi" else display
         no_display = sorted({ch for text in texts for ch in have.get(text, "") + have.get(text, "").upper()
-                             if not is_cjk(ord(ch)) and unicodedata.category(ch)[0] in "LP" and ord(ch) not in display})
+                             if not is_cjk(ord(ch)) and unicodedata.category(ch)[0] in "LP" and ord(ch) not in display_for_culture})
         findings = len(r["missing"]) + len(r["faults"]) + len(r["glyphs"]) + len(no_display) + len(r["fit"]) + len(r["cut"])
         bad += findings
         print(f"{culture}: {r['texts']} texts, {r['translated']} translated, {len(r['missing'])} untranslated, {len(r['faults'])} argument "

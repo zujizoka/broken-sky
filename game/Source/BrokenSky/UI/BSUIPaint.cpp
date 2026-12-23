@@ -661,7 +661,7 @@ void FBSUIPaint::WindowHeader(const FBox2f& Frame, const FString& Title, float C
 	FBox2f TitleRect(FVector2f(Frame.Min.X + 44.f, Frame.Min.Y + 14.f), FVector2f(Frame.Max.X - 44.f, Frame.Min.Y + 38.f));
 	if (ClearOf > 0.f && ClearOf > TitleRect.Min.X && ClearOf < TitleRect.Max.X)
 	{
-		const float Half = 0.5f * MeasureRaw(Type.bUpper ? Words.ToUpper() : Words, Type.Font, Scale);
+		const float Half = 0.5f * MeasureRaw(Type.bUpper ? FBSText::ToUpper(Words) : Words, Type.Font, Scale);
 		if (Frame.GetCenter().X - Half < ClearOf)
 		{
 			TitleRect.Min.X = ClearOf;
@@ -807,7 +807,7 @@ void FBSUIPaint::Button(const FBox2f& Rect, const FString& Words, bool bHover, b
 	if (bShrink)
 	{
 		const FString Said = FBSText::Tr(Words);
-		const float Wide = MeasureRaw(Type.bUpper ? Said.ToUpper() : Said, Type.Font, Scale);
+		const float Wide = MeasureRaw(Type.bUpper ? FBSText::ToUpper(Said) : Said, Type.Font, Scale);
 		const float Room = Size.X - 20.f;
 		if (Wide > Room && Wide > 0.f)
 		{
@@ -1215,7 +1215,7 @@ float FBSUIPaint::MeasureAnew(const FString& InText, const FSlateFontInfo& Font,
 FBSUITypeStyle FBSUIPaint::FitType(const FBSUIStyle& InStyle, const FString& InText, const FBSUITypeStyle& Type, float Width, float InScale, float MinPx, bool& OutFits)
 {
 	const FString Words = FBSText::Tr(InText);
-	const FString Shown = Type.bUpper ? Words.ToUpper() : Words;
+	const FString Shown = Type.bUpper ? FBSText::ToUpper(Words) : Words;
 	FBSUITypeStyle Made = Type;
 	OutFits = Shown.IsEmpty() || MeasureRaw(Shown, Made.Font, InScale) <= Width;
 	// One pixel at a time from the whole pixel under its size (15.5 tries 15 first): the largest size that fits, then
@@ -1349,7 +1349,7 @@ float FBSUIPaint::Text(const FString& InSource, const FBSUITypeStyle& Type, cons
 	{
 		return 0.f;
 	}
-	FString Shown = Type.bUpper ? InText.ToUpper() : InText;
+	FString Shown = Type.bUpper ? FBSText::ToUpper(InText) : InText;
 	float Width = MeasureRaw(Shown, Type.Font, Scale);
 	const float Room = Rect.GetSize().X;
 	if (bEllipsis && Room > 0.f && Width > Room)

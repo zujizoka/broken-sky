@@ -310,10 +310,12 @@ void FBSUIStyle::BuildFonts()
 			*Face.Id.ToString(), *Face.Asset.GetLongPackageName(), *File);
 	}
 	// A family whose font cannot draw another alphabet gets a companion face for those letters, of a like style and
-	// under a free licence (lang-001, 1 Dec 2026). Cinzel, the display face, has Latin letters only: Cormorant SC
-	// (SIL OFL 1.1, SourceArt/UI/Fonts/CormorantSC-OFL.txt) draws the second alphabet's ranges in its place, a little larger,
-	// because its capitals stand lower than Cinzel's. The text face (Alegreya Sans) has the letters itself, and both
-	// have every accented letter of Spanish and Portuguese.
+	// under a free licence (lang-001, 1 Dec 2026). Cinzel, the display face, has Western Latin letters only: Cormorant SC
+	// (SIL OFL 1.1, SourceArt/UI/Fonts/CormorantSC-OFL.txt) draws the second alphabet's ranges and Vietnamese in its place,
+	// a little larger, because its capitals stand lower than Cinzel's. For Vietnamese ("vi") it draws the whole Latin and
+	// Vietnamese range of the display face so a word never mixes two faces; without a culture it also covers the Vietnamese
+	// letters Cinzel lacks so "Tiếng Việt" renders cleanly in every language's menu. The text face (Alegreya Sans) has
+	// Cyrillic, Vietnamese and every accented letter of Spanish and Portuguese itself.
 	// Chinese (Simplified) and Japanese (lang-002, 9 Dec 2026): Noto Sans SC and Noto Sans JP (SIL OFL 1.1,
 	// SourceArt/UI/Fonts/NotoSansCJK-OFL.txt), cut to the characters of GB 2312 and JIS X 0208 with CJK punctuation,
 	// full-width forms and kana (Tools/Lang/subset_cjk.py), in every family, so the Latin letters keep their faces.
@@ -349,7 +351,8 @@ void FBSUIStyle::BuildFonts()
 	static const TCHAR* JPFile = TEXT("SourceArt/UI/Fonts/NotoSansJP-Regular-Subset.otf");
 	static const TCHAR* JPBoldFile = TEXT("SourceArt/UI/Fonts/NotoSansJP-Bold-Subset.otf");
 	static const FCompanion Companions[] = {
-		{ TEXT("display"), TEXT("/Game/BrokenSky/UI/Fonts/F_UI_CormorantSC_Bold"), TEXT("SourceArt/UI/Fonts/CormorantSC-Bold.ttf"), nullptr, nullptr, TEXT(""), 1.12f, { { 0x0400, 0x052F } } },
+		{ TEXT("display"), TEXT("/Game/BrokenSky/UI/Fonts/F_UI_CormorantSC_Bold"), TEXT("SourceArt/UI/Fonts/CormorantSC-Bold.ttf"), nullptr, nullptr, TEXT("vi"), 1.12f, { { 0x0020, 0x024F }, { 0x1E00, 0x1EFF } } },
+		{ TEXT("display"), TEXT("/Game/BrokenSky/UI/Fonts/F_UI_CormorantSC_Bold"), TEXT("SourceArt/UI/Fonts/CormorantSC-Bold.ttf"), nullptr, nullptr, TEXT(""), 1.12f, { { 0x0400, 0x052F }, { 0x0128, 0x0129 }, { 0x0168, 0x0169 }, { 0x01A0, 0x01A1 }, { 0x01AF, 0x01B0 }, { 0x1E00, 0x1EFF } } },
 		{ nullptr, JP, JPFile, JPBold, JPBoldFile, TEXT("ja"), 1.0f, { Ideographs, IdeographsA, CjkPunctuation, Kana, KanaSmall, FullWidth, HalfKana, HalfWidth } },
 		{ nullptr, SC, SCFile, SCBold, SCBoldFile, TEXT("zh-Hans;zh-CN;zh-SG;zh"), 1.0f, { Ideographs, IdeographsA, CjkPunctuation, FullWidth, HalfWidth } },
 		{ nullptr, SC, SCFile, SCBold, SCBoldFile, TEXT(""), 1.0f, { Ideographs, IdeographsA, CjkPunctuation, FullWidth, HalfWidth } },

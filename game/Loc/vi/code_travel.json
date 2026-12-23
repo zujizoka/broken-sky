@@ -1,0 +1,11 @@
+{
+ "Fast travel: {Place} is on your map now.": "Di chuyển nhanh: {Place} đã hiện trên bản đồ của bạn.",
+ "You cannot travel while you are dead.": "Bạn không thể di chuyển nhanh khi đã ngã xuống.",
+ "You cannot travel during a fight.": "Bạn không thể di chuyển nhanh khi đang chiến đấu.",
+ "Fast travel starts at a signpost.": "Di chuyển nhanh bắt đầu từ cột chỉ đường.",
+ "You have not been there yet. Reach its signpost first.": "Bạn chưa từng đến đó. Hãy đến cột chỉ đường của nơi đó trước.",
+ "You are already here.": "Bạn đang ở đây rồi.",
+ "You are already travelling.": "Bạn đang di chuyển nhanh rồi.",
+ "Land first.": "Hãy hạ cánh trước.",
+ "You cannot travel there.": "Bạn không thể di chuyển nhanh đến đó."
+}

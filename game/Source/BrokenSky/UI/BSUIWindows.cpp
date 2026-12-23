@@ -69,7 +69,7 @@ namespace
 
 	FString Sentence(const FString& Text)
 	{
-		return Text.IsEmpty() ? Text : Text.Left(1).ToUpper() + Text.Mid(1);
+		return FBSText::Capitalize(Text);
 	}
 }
 

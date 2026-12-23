@@ -127,6 +127,12 @@ public:
 	/** The key a text has in the culture files: 32 hex digits made from the English text (Tools/Loc makes the same). */
 	static FString KeyOf(const FString& Source);
 
+	/** Locale-aware Unicode upper case (FText::ToUpper): FString::ToUpper only folds ASCII and misses accented letters such as Vietnamese. */
+	static FString ToUpper(const FString& Words);
+
+	/** Upper-case the first character using locale-aware Unicode case folding. */
+	static FString Capitalize(const FString& Words);
+
 	/** The languages the game ships, as culture names ("en" first), and each one's own name for itself. */
 	static const TArray<FString>& Languages();
 	static FString LanguageName(const FString& Culture);

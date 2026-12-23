@@ -50,7 +50,7 @@ namespace
 
 	FString Capital(const FString& Text)
 	{
-		return Text.IsEmpty() ? Text : Text.Left(1).ToUpper() + Text.Mid(1);
+		return FBSText::Capitalize(Text);
 	}
 
 	/** The design's notes to the builders are not for a player's eyes: a text with any of these words is left out. */

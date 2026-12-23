@@ -1156,7 +1156,7 @@ int32 SBSTitleLayer::OnPaint(const FPaintArgs& Args, const FGeometry& AllottedGe
 		}
 		Paint.Text(Name, Style.Type(TEXT("body.bold")), FBox2f(FVector2f(Row.Min.X + 62.f, Row.Min.Y + 6.f), FVector2f(Row.Max.X - 8.f, Row.Min.Y + 27.f)), Style.Color(bChosen ? TEXT("ivory") : TEXT("ivory.dim")), EBSUIAlign::Left);
 		const FString RoleWords = FBSText::Tr(Role);
-		Paint.Text(BSFMT("{Role} · {Weapon}", FBSArg::Typed(TEXT("Role"), RoleWords.Left(1).ToUpper() + RoleWords.Mid(1)), { TEXT("Weapon"), Weapon }), Style.Type(TEXT("small")),
+		Paint.Text(BSFMT("{Role} · {Weapon}", FBSArg::Typed(TEXT("Role"), FBSText::Capitalize(RoleWords)), { TEXT("Weapon"), Weapon }), Style.Type(TEXT("small")),
 			FBox2f(FVector2f(Row.Min.X + 62.f, Row.Min.Y + 28.f), FVector2f(Row.Max.X - 8.f, Row.Min.Y + 46.f)), Style.Color(TEXT("ivory.soft")), EBSUIAlign::Left);
 	}
 
@@ -1295,7 +1295,7 @@ int32 SBSTitleLayer::OnPaint(const FPaintArgs& Args, const FGeometry& AllottedGe
 	// capitalisation before fitting a long race and class to the inset.
 	const FString HeroLine = BSFMT("Level {Level} {Race} {Class}", { TEXT("Level"), 1 }, { TEXT("Race"), TitleRaceWords[Race] }, { TEXT("Class"), ClassName });
 	FBSUITypeStyle CaptionStyle = Style.Type(TEXT("banner.sub"));
-	const FString Display = CaptionStyle.bUpper ? HeroLine.ToUpper() : HeroLine;
+	const FString Display = CaptionStyle.bUpper ? FBSText::ToUpper(HeroLine) : HeroLine;
 	const float Mid = NameBox.GetCenter().X;
 	const float Gap = FMath::Min(Mid - Panel.Max.X, Info.Min.X - Mid);
 	const float Limit = FMath::Max(NameBox.GetSize().X, 2.f * (Gap - 16.f));
